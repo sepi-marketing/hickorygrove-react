@@ -19,7 +19,7 @@ function ContactForm() {
     if (fd.get('company')) return; // honeypot
     setState('sending'); setError('');
     try {
-      const result = await submitForm({ subject: 'Website message – Hickory Grove Camp', data: { Name: fd.get('name'), Email: fd.get('email'), Message: fd.get('message') } });
+      const result = await submitForm({ subject: 'Website message – Hickory Grove Camp', data: { Name: fd.get('name'), Email: fd.get('email'), Message: fd.get('message'), company: fd.get('company') } });
       setState(result.via === 'mailto' ? 'idle' : 'sent');
       if (result.via !== 'mailto') form.reset();
     } catch (err) { setError(err.message); setState('idle'); }
