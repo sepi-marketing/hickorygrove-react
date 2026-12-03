@@ -1,0 +1,116 @@
+/* Hickory Grove — design tokens & base.
+   Palette: shaded grove greens, hickory bark, Hennepin Canal blue (the logo), day-lily / sunset ember for
+   actions, and warm paper. Type: Instrument Serif (display) + Onest (text). */
+:root {
+  --ink: #13201a;
+  --grove: #1c3828;
+  --grove-2: #25492f;
+  --grove-3: #0f2218;
+  --moss: #4d7a47;
+  --leaf: #a9cb7c;
+  --canal: #55b6e0;
+  --canal-2: #2a86b6;
+  --ember: #e9733a;
+  --ember-2: #f5a061;
+  --cream: #f3ede1;
+  --paper: #faf7f0;
+  --bark: #6e5440;
+  --muted: #5b685f;
+  --line: rgb(19 32 26 / 0.12);
+
+  --f-display: 'Instrument Serif', 'Iowan Old Style', Georgia, serif;
+  --f-body: 'Onest Variable', 'Onest', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  --container: 1280px;
+  --gutter: clamp(20px, 4vw, 48px);
+  --radius: 22px;
+  --radius-lg: 32px;
+  --shadow: 0 34px 70px -34px rgb(15 34 24 / 0.5);
+  --shadow-sm: 0 14px 34px -20px rgb(15 34 24 / 0.45);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --header-h: 88px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 120px; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: clip; }
+html.is-locked { overflow: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--f-body);
+  font-size: clamp(16px, 0.25vw + 15px, 18px);
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: clip;
+}
+
+img, video, svg, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+a { color: inherit; }
+button { font: inherit; color: inherit; cursor: pointer; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--f-display); font-weight: 400; line-height: 1.02; margin: 0; letter-spacing: -0.015em; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+ul { margin: 0; padding: 0; }
+::selection { background: var(--leaf); color: var(--grove-3); }
+:focus-visible { outline: 3px solid var(--canal); outline-offset: 3px; border-radius: 6px; }
+
+.container { width: 100%; max-width: calc(var(--container) + var(--gutter) * 2); margin-inline: auto; padding-inline: var(--gutter); }
+
+.skip-link { position: fixed; left: 16px; top: -60px; z-index: 200; background: var(--ember); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; transition: top 0.2s; }
+.skip-link:focus { top: 16px; }
+
+.scroll-progress { position: fixed; inset: 0 0 auto; height: 3px; z-index: 120; transform-origin: 0 50%; background: linear-gradient(90deg, var(--leaf), var(--canal), var(--ember)); }
+
+.eyebrow { font-family: var(--f-body); font-size: 0.76rem; font-weight: 650; letter-spacing: 0.24em; text-transform: uppercase; color: var(--moss); margin: 0 0 1.1rem; display: inline-flex; align-items: center; gap: 12px; }
+.eyebrow::before { content: ''; width: 9px; height: 9px; border-radius: 50%; border: 2px solid currentColor; box-shadow: 0 0 0 3px transparent, 0 0 0 5px currentColor; transform: scale(0.7); opacity: 0.9; }
+.eyebrow--light { color: var(--leaf); }
+
+.display { font-size: clamp(2.6rem, 5.6vw, 5.2rem); color: var(--grove); margin-bottom: 0.45em; line-height: 0.98; }
+.display--center { text-align: center; }
+.display--light { color: var(--paper); }
+.display--caps { font-size: clamp(2.3rem, 4.8vw, 4.4rem); letter-spacing: 0.01em; }
+
+.inline-link { color: var(--canal-2); text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; text-decoration-color: rgb(42 134 182 / 0.4); transition: text-decoration-color 0.3s, color 0.3s; }
+.inline-link:hover { text-decoration-color: currentColor; color: var(--ember); }
+
+.link-arrow { display: inline-flex; align-items: center; gap: 8px; font-weight: 650; text-decoration: none; color: var(--grove); border-bottom: 1.5px solid currentColor; padding-bottom: 3px; transition: gap 0.3s var(--ease), color 0.3s; white-space: nowrap; }
+.link-arrow:hover { gap: 14px; color: var(--ember); }
+
+/* Verbatim copy lines: the original "– " dashes become bullet markers. */
+.line { margin: 0 0 0.55em; }
+.line--dash { position: relative; padding-left: 1.35em; }
+.line__dash { position: absolute; left: 0; top: 0; color: transparent; width: 1em; overflow: hidden; white-space: nowrap; }
+.line__dash::before { content: ''; position: absolute; left: 0.1em; top: 0.62em; width: 0.5em; height: 0.5em; border-radius: 50%; border: 2px solid var(--moss); }
+.line--note { font-style: italic; color: var(--muted); font-size: 0.94em; }
+
+/* Images */
+.img { opacity: 0; transition: opacity 0.9s var(--ease), transform 1.2s var(--ease); }
+.img.is-loaded { opacity: 1; }
+.img--cover { width: 100%; height: 100%; object-fit: cover; }
+
+/* Split-text headline reveal */
+.split__mask { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.12em; margin-bottom: -0.12em; }
+.split__word { display: inline-block; will-change: transform; }
+
+.clip-reveal { overflow: hidden; }
+.clip-reveal__inner { height: 100%; }
+.parallax { overflow: hidden; height: 100%; }
+.parallax__inner { height: 116%; margin-top: -8%; }
+.parallax__inner > img { width: 100%; height: 100%; object-fit: cover; }
+
+.spin { animation: spin 0.9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 640px) { .hide-sm { display: none !important; } }
+@media (max-width: 1180px) { .hide-md { display: none !important; } }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
