@@ -5,7 +5,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const DIST = path.resolve('dist');
-const SITE_URL = (process.env.SITE_URL || 'https://hickorygrovecamp.com').replace(/\/$/, '');
+const SITE_URL = (process.env.SITE_URL || 'https://www.hickorygrovecamp.com').replace(/\/$/, '');
 const template = await fs.readFile(path.join(DIST, 'index.html'), 'utf8');
 const { render, routes, BASE } = await import(pathToFileURL(path.resolve('dist-ssr/entry-server.js')).href);
 const ROOT = SITE_URL + BASE;
