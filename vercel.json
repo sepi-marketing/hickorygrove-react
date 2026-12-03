@@ -1,0 +1,24 @@
+{
+  "redirects": [
+    {
+      "source": "/rates",
+      "destination": "/hickory-grove-camp-rates/",
+      "permanent": true
+    },
+    {
+      "source": "/rates/",
+      "destination": "/hickory-grove-camp-rates/",
+      "permanent": true
+    },
+    {
+      "source": "/area-attractions",
+      "destination": "/attractions-near-hickory-grove-camp/",
+      "permanent": true
+    },
+    {
+      "source": "/area-attractions/",
+      "destination": "/attractions-near-hickory-grove-camp/",
+      "permanent": true
+    }
+  ]
+}
